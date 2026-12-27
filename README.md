@@ -42,7 +42,7 @@ Bila GPU NVIDIA dan CuPy tersedia, penjajaran kata dilatih di GPU. Bila tidak ad
 | `penilaian/` | Lembar penilaian manusia, sudah diisi (utama: `penilaian_manusia_50.csv`, skala 1–5) |
 | `data/pembagian_verifikasi.csv` | Lembar verifikasi 200 kalimat uji Tatoeba, 20 per anggota, sudah diisi |
 | `hasil/` | Keluaran inferensi batch |
-| `docs/` | [Handoff](docs/HANDOFF.md), [kemampuan model](docs/KEMAMPUAN_MODEL.md), [catatan perbaikan](docs/PERBAIKAN_MODEL.md), [panduan Bab IV](docs/PANDUAN_BAB_IV.md) |
+| `docs/` | [Handoff](docs/HANDOFF.md), [kemampuan model](docs/KEMAMPUAN_MODEL.md), [catatan perbaikan](docs/PERBAIKAN_MODEL.md), [panduan Bab IV](docs/PANDUAN_BAB_IV.md), [teknik peningkatan](docs/TEKNIK_PENINGKATAN.md) |
 | `arsip/` | Salinan versi lama, hanya di komputer pemilik (tidak masuk git) |
 
 ## Sebelum mengubah kode
