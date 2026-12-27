@@ -20,6 +20,7 @@ Model menerjemahkan **satu kalimat Indonesia pendek (maksimal 15 kata)** ke baha
 | Terjemahan, kalimat templat                           | 200 dan 300 kalimat              | BLEU 99,0 dan 97,7                         |
 | POS tagger (HMM trigram + Viterbi)                    | ICON test, 1.000 kalimat         | Akurasi **93,29%**, F1 makro 0,907         |
 | Parser (PCFG + CYK), label dari tagger                | ICON test, 608 kalimat ≤ 15 kata | F1 **78,8%**, semua kalimat mendapat pohon |
+| Parser (PCFG + CYK), label dari tagger                | ICON test, seluruh 1.000 kalimat | F1 **71,4%**, semua kalimat mendapat pohon |
 | Uji fungsi aplikasi                                   | 35 skenario                      | 34 lulus                                   |
 | Uji antarmuka                                         | 11 pemeriksaan                    | 11 lulus                                   |
 
@@ -169,7 +170,9 @@ NNO nomina, PUN tanda baca, NNP nama diri, PPO preposisi, VBI verba intransitif,
 
 ## 5. Kemampuan parser
 
-Pengujian memakai 608 kalimat ICON berisi maksimal 15 kata. TP, FP, dan FN dihitung per konstituen.
+Pengujian memakai seluruh `test.txt` ICON (1.000 kalimat), dengan 608 kalimat berisi maksimal 15 kata dilaporkan terpisah sesuai proposal 3.8. TP, FP, dan FN dihitung per konstituen.
+
+**Kalimat maksimal 15 kata (batas masukan aplikasi)**
 
 | Kondisi | TP | FP | FN | Precision | Recall | F1 | Dapat pohon | Pohon sama persis |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -177,6 +180,19 @@ Pengujian memakai 608 kalimat ICON berisi maksimal 15 kata. TP, FP, dan FN dihit
 | Label dari tagger (kondisi nyata) | 4156 | 1119 | 1119 | 0,788 | 0,788 | 0,788 | 608 (100%) | 183 (30,1%) |
 
 Kesalahan tagger menurunkan F1 parser sebesar 3,7 poin. Parser selalu menemukan pohon, tetapi hanya sekitar sepertiganya yang sama persis dengan acuan.
+
+**Kalimat lebih dari 15 kata dan keseluruhan**
+
+| Kalimat | Label | TP | FP | FN | Precision | Recall | F1 | Dapat pohon | Pohon sama persis |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| > 15 kata (392) | asli | 4782 | 2044 | 2133 | 0,701 | 0,692 | 0,696 | 392 (100%) | 15 (3,8%) |
+| > 15 kata (392) | tagger | 4547 | 2359 | 2368 | 0,658 | 0,658 | 0,658 | 392 (100%) | 11 (2,8%) |
+| **Semua (1.000)** | asli | 9119 | 2950 | 3071 | 0,756 | 0,748 | 0,752 | 1000 (100%) | 237 (23,7%) |
+| **Semua (1.000)** | tagger | 8703 | 3478 | 3487 | 0,714 | 0,714 | **0,714** | 1000 (100%) | 194 (19,4%) |
+
+- Pada kalimat panjang, F1 turun 13 poin (78,8% → 65,8%) dan pohon yang sama persis hampir tidak ada.
+- Kalimat panjang juga jauh lebih lambat: rata-rata 1,2 detik dan paling lama 28 detik (kalimat terpanjang 64 kata), diukur saat 6 proses berjalan bersamaan. Target 2 detik di proposal hanya berlaku untuk kalimat hingga 15 kata.
+- Ulangi dengan `python skrip/evaluasi_parser.py 6` (sekitar 3 menit).
 
 ## 6. Kemampuan terjemahan
 

@@ -40,7 +40,7 @@ Bila GPU NVIDIA dan CuPy tersedia, penjajaran kata dilatih di GPU. Bila tidak ad
 | `data/` | Kamus, data latih, dev, dan uji |
 | `model/` | Berkas model (tidak masuk git) |
 | `penilaian/` | Lembar penilaian manusia yang perlu diisi (utama: `penilaian_manusia_50.csv`, skala 1–5) |
-| `data/pembagian_verifikasi.csv` | Lembar verifikasi 200 kalimat uji Tatoeba, 20 per anggota, perlu diisi |
+| `data/pembagian_verifikasi.csv` | Lembar verifikasi 200 kalimat uji Tatoeba, 20 per anggota, sudah diisi |
 | `hasil/` | Keluaran inferensi batch |
 | `docs/` | [Handoff](docs/HANDOFF.md), [kemampuan model](docs/KEMAMPUAN_MODEL.md), [catatan perbaikan](docs/PERBAIKAN_MODEL.md) |
 | `arsip/` | Salinan versi lama, hanya di komputer pemilik (tidak masuk git) |

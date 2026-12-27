@@ -6,7 +6,7 @@ Per 27 Desember 2026. Dokumen ini untuk siapa pun yang melanjutkan proyek.
 
 - Aplikasi, model, notebook, dan inferensi batch berjalan. Versi terpasang adalah **putaran 5** (perbaikan kamus dan ejaan tidak baku), ditambah arah Inggris → Indonesia dan web dua arah buatan anggota kelompok.
 - Notebook terakhir dijalankan penuh: 58 sel kode, 0 error. Model yang terpasang adalah hasil notebook itu, sesuai angka di dokumen ini.
-- **Yang menunggu orang:** penilaian manusia dan verifikasi data uji belum diisi (bagian 5).
+- **Yang menunggu orang:** penilaian manusia belum diisi (bagian 5). Verifikasi data uji sudah selesai: 197 dari 200 acuan dinilai benar.
 
 | Ukuran utama | Hasil |
 |---|---:|
@@ -15,7 +15,8 @@ Per 27 Desember 2026. Dokumen ini untuk siapa pun yang melanjutkan proyek.
 | BLEU Tatoeba, 500 kalimat uji lama | 34,6 |
 | BLEU berita ALT, 400 kalimat (sumbernya tidak pernah dilatih) | 21,6 |
 | BLEU kalimat alami buatan tangan, 45 kalimat | 72,3 |
-| Akurasi POS tagger / F1 parser | 93,29% / 78,8% |
+| Akurasi POS tagger, 1.000 kalimat ICON | 93,29% |
+| F1 parser: 608 kalimat ≤ 15 kata / seluruh 1.000 kalimat ICON | 78,8% / 71,4% |
 | Skenario aplikasi / uji antarmuka | 34 dari 35 / 11 dari 11 |
 
 Rincian kemampuan ada di `KEMAMPUAN_MODEL.md`. Riwayat perubahan dan percobaan yang gagal ada di `PERBAIKAN_MODEL.md`.
@@ -78,6 +79,7 @@ Kalimat → tagger HMM trigram → parser PCFG/CYK → aturan transfer + kamus +
 | `skrip/siapkan_gkamus.py` | Mengunduh dan membersihkan gkamus-id-en |
 | `skrip/setel_bobot.py` | Menyetel bobot tabel frasa pada data dev |
 | `skrip/latih_enid.py`, `skrip/evaluasi_dua_arah.py` | Melatih arah Inggris → Indonesia dan mengukur kedua arah |
+| `skrip/evaluasi_parser.py` | Mengukur parser pada seluruh 1.000 kalimat uji ICON (sekitar 3 menit dengan 6 proses) |
 | `skrip/buat_kamus_besar.py` | Membuat `data/kamus_besar.tsv` dari WordNet Bahasa |
 | `skrip/samakan_notebook.py` | Menyalin isi berkas ke sel `%%writefile` notebook |
 | `Penerjemah_ID_EN_Probabilistic_Parsing.ipynb` | Melatih, mengevaluasi, dan menyimpan kedua model |
@@ -117,7 +119,7 @@ Catatan:
 **Oleh anggota kelompok:**
 
 1. Isi `penilaian/penilaian_manusia_50.csv`: 50 kalimat acak dari data uji proposal, dinilai tiga anggota (`r1`–`r3`) secara terpisah, skala 1–5. *Adequacy* = makna tersampaikan (bandingkan dengan kalimat Indonesia); *fluency* = kewajaran bahasa Inggris (baca terjemahannya saja). `penilaian_manusia_nyata_50.csv` (30 percakapan, 20 berita) bersifat tambahan, tidak diminta proposal.
-2. Isi `data/pembagian_verifikasi.csv`: verifikasi 200 kalimat uji Tatoeba, 20 per anggota. Repo ini publik, jadi nama ditulis "Anggota 1" sampai "Anggota 10"; daftar namanya disimpan pemegang repo di `arsip/daftar_anggota.tsv` (tidak masuk git).
+2. **Selesai diisi:** `data/pembagian_verifikasi.csv`, 200 kalimat uji Tatoeba, 20 per anggota. Hasilnya 197 "ya" dan 3 "tidak" (P014, P043, P105). Koreksinya belum diterapkan ke `uji_proposal_200.tsv`; ini masih perlu diputuskan. Repo ini publik, jadi nama ditulis "Anggota 1" sampai "Anggota 10"; daftar namanya disimpan pemegang repo di `arsip/daftar_anggota.tsv` (tidak masuk git).
 3. Periksa `data/kamus_tambahan.tsv`, termasuk entri putaran 5. Artinya ditulis oleh Claude dan belum diperiksa orang.
 
 Kedua lembar utama itu sekarang memakai 200 pasang **Tatoeba**, sesuai proposal 3.3, 3.8, dan 3.9. Lembar yang sudah berisi tidak ditimpa saat notebook dijalankan ulang.
@@ -177,6 +179,8 @@ ICON, sampel Penn Treebank (NLTK), gkamus-id-en (HuggingFace yudhaht/gkamus-id-e
 
 | Tanggal | Perubahan | Temuan |
 |---|---|---|
+| 27 Des 2026 | `data/pembagian_verifikasi.csv` diisi; data uji dan model tidak berubah | 197 dari 200 acuan benar (98,5%), 6 di antaranya diberi catatan. Tiga salah: P014 dan P105 pada acuan Inggris, P043 pada kalimat Indonesia (*menetapkan* → *menepati*). BLEU 46,0 (asli), 46,6 (ketiganya dikoreksi), 46,6 (ketiganya dibuang) |
+| 27 Des 2026 | `skrip/evaluasi_parser.py` ditambahkan dan parser diuji pada seluruh 1.000 kalimat ICON (proposal 3.8); model tidak berubah | Label tagger: F1 78,8% (≤ 15 kata), **65,8%** (> 15 kata), 71,4% (semua). Label asli: 82,5%, 69,6%, 75,2%. Semua kalimat mendapat pohon. Hasil 608 kalimat pendek sama persis dengan notebook. Kalimat panjang bisa memakan 28 detik. Notebook masih memakai `UJI_PENUH = False`, jadi angka 1.000 kalimat hanya ada di skrip ini dan dokumen |
 | 27 Des 2026 | `README.md` dan `KEMAMPUAN_MODEL.md` dilengkapi dengan lembar verifikasi serta metrik dan kategori kesalahan data uji proposal | Dari 200 kalimat: 54 sama persis, 142 beda pilihan kata, 4 mengandung kata tak dikenal. Waktu terlama 0,70 detik |
 | 27 Des 2026 | Data uji utama diganti ke 200 pasang Tatoeba (`data/uji_proposal_200.tsv`); lembar verifikasi dan `penilaian_manusia_50.csv` dibuat ulang dari situ; notebook dijalankan penuh (9 menit) | BLEU kata per kata 3,8, parsing saja 21,7, model akhir 46,0. Skor data uji lain tidak berubah. GPU kembali kehabisan memori lalu lanjut di CPU |
 | 27 Des 2026 | `buat_data.py` tidak lagi menulis `pembagian_verifikasi.csv`; tugasnya pindah ke `siapkan_uji_proposal.py` | Sebelumnya isian anggota akan terhapus setiap kali notebook dijalankan. Sekarang lembar yang sudah berisi dibiarkan (sudah diuji) |
