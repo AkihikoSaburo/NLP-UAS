@@ -1,6 +1,6 @@
 # Kemampuan Model Penerjemah Indonesia → Inggris
 
-Model yang diuji: `model/model_penerjemah.pkl` (versi putaran 4, yang terpasang sekarang). Tanggal pengujian: 27 Desember 2026.
+Model yang diuji: `model/model_penerjemah.pkl` (versi putaran 4; yang terpasang sekarang putaran 5, dengan BLEU yang hampir sama, lihat `HANDOFF.md`). Tanggal pengujian: 27 Desember 2026.
 
 Dokumen untuk versi sebelumnya ada di `arsip/versi_lama/KEMAMPUAN_MODEL.md` (model awal), `arsip/versi_3/KEMAMPUAN_MODEL.md` (putaran 2), dan `arsip/versi_4/docs/KEMAMPUAN_MODEL.md` (putaran 3). Riwayat perubahannya ada di `PERBAIKAN_MODEL.md`.
 

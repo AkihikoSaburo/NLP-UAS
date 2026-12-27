@@ -4,20 +4,42 @@ Per 27 Desember 2026. Dokumen ini untuk siapa pun yang melanjutkan proyek.
 
 ## 1. Kondisi sekarang
 
-- Aplikasi, model, notebook, dan inferensi batch berjalan. Versi terpasang adalah **putaran 4** (kamus gkamus-id-en dan pelatihan di GPU), ditambah arah Inggris → Indonesia dan web dua arah buatan anggota kelompok.
-- Notebook terakhir dijalankan penuh: 55 sel kode, 0 error. Model yang terpasang adalah hasil notebook itu, sesuai angka di dokumen ini.
+- Aplikasi, model, notebook, dan inferensi batch berjalan. Versi terpasang adalah **putaran 5** (perbaikan kamus dan ejaan tidak baku), ditambah arah Inggris → Indonesia dan web dua arah buatan anggota kelompok.
+- Notebook terakhir dijalankan penuh: 57 sel kode, 0 error. Model yang terpasang adalah hasil notebook itu, sesuai angka di dokumen ini.
 - **Yang menunggu orang:** penilaian manusia dan verifikasi data uji belum diisi (bagian 5).
 
 | Ukuran utama | Hasil |
 |---|---:|
-| BLEU Tatoeba (percakapan), 1.000 kalimat uji baru | 45,2 |
-| BLEU Tatoeba, 500 kalimat uji lama | 34,4 |
-| BLEU berita ALT, 400 kalimat (sumbernya tidak pernah dilatih) | 21,7 |
+| BLEU Tatoeba (percakapan), 1.000 kalimat uji baru | 45,4 |
+| BLEU Tatoeba, 500 kalimat uji lama | 34,6 |
+| BLEU berita ALT, 400 kalimat (sumbernya tidak pernah dilatih) | 21,6 |
 | BLEU kalimat alami buatan tangan, 45 kalimat | 72,3 |
 | Akurasi POS tagger / F1 parser | 93,29% / 78,8% |
 | Skenario aplikasi / uji antarmuka | 34 dari 35 / 11 dari 11 |
 
 Rincian kemampuan ada di `KEMAMPUAN_MODEL.md`. Riwayat perubahan dan percobaan yang gagal ada di `PERBAIKAN_MODEL.md`.
+
+### Putaran 5 (27 Desember 2026)
+
+- **Karakter dataset:** bagian baru 3.1 di notebook, berisi panjang kalimat, rasio EN/ID, kata tak dikenal, *noise*, sebaran frekuensi kata, dan label ICON.
+- **Kamus:** 340 entri baru di `data/kamus_tambahan.tsv`, untuk kata yang belum ada (*tersandung*, *akuntan*) dan arti gkamus yang keliru (*salat* → "salad", *resep* → "enjoyable").
+- **Ejaan tidak baku:** 107 baris berkelas `BAKU` di berkas yang sama (*udah* → *sudah*, *didepan* → *di depan*). Tanda `-` berarti katanya dibuang (*nih*, *dong*).
+- **Kode:** `src/mt_transfer.py` membakukan ejaan dan memisahkan kata ulang berakhiran (*paru-parunya*); `src/mt_frasa.py` kini mencari kata bertanda hubung di kamus.
+- **Versi putaran 4** disimpan di `arsip/versi_5/`, lengkap dengan modelnya.
+
+**Hasil: lebih sedikit kata yang gagal, tetapi BLEU praktis tetap.** Selisih BLEU-nya kecil dan belum diuji signifikansinya, jadi jangan ditulis sebagai kenaikan.
+
+| Data uji | Kalimat dengan kata tak dikenal (putaran 4 → 5) | BLEU (putaran 4 → 5) |
+|---|---:|---:|
+| Tatoeba baru, 1.000 | 37 → 31 | 45,2 → 45,4 |
+| Tatoeba lama, 500 | 11 → 10 | 34,4 → 34,6 |
+| Berita GlobalVoices, 305 | 38 → 35 | 18,3 → 18,2 |
+| Wikipedia, 500 | 118 → 111 | 19,7 → 19,6 |
+| Berita ALT, 400 | 51 → 49 | 21,7 → 21,6 |
+
+Pada data dev penurunannya jauh lebih besar (Tatoeba 14 → 2 dan 13 → 4, berita 38 → 22, Wikipedia 84 → 49), karena sebagian kata baru diambil dari data dev itu. Uji templat, 45 kalimat alami, skenario aplikasi, dan arah Inggris → Indonesia tidak berubah.
+
+**Masih salah:** *mencetak laporan* → "scored this report", dan bentuk jamak kata ulang berakhiran sering hilang (*rahasia-rahasiamu* → "your secret").
 
 ## 2. Menjalankan
 
@@ -77,7 +99,7 @@ Kamus besar **sengaja tidak dipakai untuk Indonesia → Inggris**. Pada data dev
 > **Notebook menulis ulang berkas `.py`** dan `data/kamus_tambahan.tsv` lewat sel `%%writefile`. Setelah mengubah berkas itu, jalankan `python skrip/samakan_notebook.py`. Kalau tidak, perubahannya hilang saat notebook dijalankan.
 
 1. Ubah kode atau kamus, lalu jalankan `python skrip/samakan_notebook.py`.
-2. Jalankan notebook dari awal sampai akhir. Terakhir butuh sekitar 9 menit dengan GPU. Kedua model dan `hasil/hasil_batch.tsv` diperbarui otomatis.
+2. Jalankan notebook dari awal sampai akhir. Biasanya sekitar 9 menit dengan GPU; terakhir 14 menit karena memori laptop hampir penuh. Kedua model dan `hasil/hasil_batch.tsv` diperbarui otomatis.
 3. Cek bagian "Ringkasan" di akhir notebook.
 
 Catatan:
@@ -92,9 +114,13 @@ Catatan:
 
 **Oleh anggota kelompok:**
 
-1. Isi `penilaian/penilaian_manusia_50.csv` (kalimat templat, sesuai proposal) dan `penilaian/penilaian_manusia_nyata_50.csv` (30 kalimat percakapan, 20 kalimat berita). Lembar yang sudah berisi nilai tidak akan ditimpa notebook.
+1. Isi `penilaian/penilaian_manusia_50.csv` (kalimat templat) dan `penilaian/penilaian_manusia_nyata_50.csv` (30 kalimat percakapan, 20 kalimat berita). Lembar yang sudah berisi nilai tidak akan ditimpa notebook.
 2. Isi `data/pembagian_verifikasi.csv`, yaitu verifikasi 200 kalimat uji. Repo ini publik, jadi nama ditulis "Anggota 1" sampai "Anggota 10"; daftar namanya disimpan pemegang repo di `arsip/daftar_anggota.tsv` (tidak masuk git).
-3. Periksa `data/kamus_tambahan.tsv`. Artinya ditulis oleh Claude dan belum diperiksa orang.
+3. Periksa `data/kamus_tambahan.tsv`, termasuk entri putaran 5. Artinya ditulis oleh Claude dan belum diperiksa orang.
+
+> **Temuan dari proposal (3.3, 3.8, 3.9):** penilaian manusia dan verifikasi memang wajib, tetapi data uji yang dijanjikan adalah 200 pasang **Tatoeba**. `penilaian_manusia_50.csv` dan `pembagian_verifikasi.csv` sekarang berisi kalimat templat. Usul membuat ulang keduanya dari Tatoeba belum diputuskan, jadi pastikan dulu sebelum mulai mengisi.
+
+**Analisis yang diminta dan belum dikerjakan:** cek bias dengan distribusi normal, tabel parameter → skor, dan perbandingan algoritma pada data ber-*noise*.
 
 **Pada model, berurutan:**
 
@@ -114,7 +140,7 @@ Catatan:
 
 ## 7. Yang perlu ditulis jujur di laporan
 
-- **Kenaikan BLEU terutama datang dari tabel frasa, bukan dari parsing.** Pada 1.000 kalimat uji baru, parsing saja mendapat 22,6 dan model akhir 45,2. Ini penting karena judul proyeknya *probabilistic parsing*.
+- **Kenaikan BLEU terutama datang dari tabel frasa, bukan dari parsing.** Pada 1.000 kalimat uji baru, parsing saja mendapat 22,9 dan model akhir 45,4. Ini penting karena judul proyeknya *probabilistic parsing*.
 - Pada 45 kalimat alami, parsing saja justru lebih baik: 78,7 lawan 72,3.
 - BLEU 97–99 hanya berlaku untuk kalimat templat yang mirip data latih.
 - Skenario yang gagal adalah S03 (*He bought a new car*). Terjemahannya wajar tetapi berbeda dari jawaban harapan, dan jawaban harapannya sengaja tidak diubah.
@@ -131,7 +157,7 @@ Catatan:
 - **Perhatikan penomorannya:** folder `versi_N` berisi hasil putaran sebelum N.
 - Commit untuk versi lama dibuat belakangan dari folder arsip, jadi tanggal commit bukan tanggal pengerjaannya. Kode anggota kelompok ada di cabang `dua-arah`.
 - **Model tidak masuk git.** Ukurannya 122 MB, melebihi batas 100 MB per berkas di GitHub, jadi dibagikan terpisah. Model versi lama hanya ada di `arsip/`, jangan dihapus kalau masih dibutuhkan.
-- Hasil putaran 3 disimpan di `arsip/versi_4/` (lengkap dengan modelnya).
+- Hasil putaran 3 disimpan di `arsip/versi_4/` dan putaran 4 di `arsip/versi_5/` (lengkap dengan modelnya).
 - Semua arsip bisa langsung dijalankan, misalnya `python arsip/versi_3/inferensi_batch.py masukan.txt`.
 - `arsip/paket_teman_2026-12-27/` adalah paket asli dari anggota kelompok. Isinya sudah digabungkan.
 - Model berformat pickle. Buka hanya berkas model dari sumber yang dipercaya.

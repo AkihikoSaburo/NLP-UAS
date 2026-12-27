@@ -1631,3 +1631,452 @@ sembarang	any	DET
 teropong	binoculars	N
 skripsi	thesis|undergraduate thesis	N
 meresmikan	inaugurate|officially open	V
+# Putaran 5: kata yang gagal atau salah diterjemahkan (ICON latih, data dev, kosakata modern); menimpa arti gkamus yang keliru
+detergen	detergent	N
+akuntan	accountant	N
+malaria	malaria	N
+banteng	bull|wild ox	N
+misil	missile	N
+tisu	tissue	N
+domain	domain	N
+poker	poker	N
+remi	rummy	N
+popcorn	popcorn	N
+sandwich	sandwich	N
+interview	interview	N
+ekspektasi	expectation	N
+kelulusan	graduation	N
+neoliberalisme	neoliberalism	N
+patriarki	patriarchy	N
+anime	anime	N
+kanji	kanji	N
+muon	muon	N
+inseminasi	insemination	N
+benturan	collision|impact	N
+fluktuasi	fluctuation	N
+toksisitas	toxicity	N
+mausoleum	mausoleum	N
+asparagus	asparagus	N
+buncis	green bean	N
+supervisor	supervisor	N
+slot	slot	N
+cicilan	installment	N
+katarak	cataract	N
+fiber	fiber	N
+iterasi	iteration	N
+elektrodinamika	electrodynamics	N
+level	level	N
+meteorologi	meteorology	N
+radar	radar	N
+kluster	cluster	N
+klaster	cluster	N
+operasionalisasi	operationalization	N
+rilisan	release	N
+rubi	ruby	N
+safir	sapphire	N
+geopolitik	geopolitics	N
+ritel	retail	N
+meteor	meteor	N
+antipartikel	antiparticle	N
+ethernet	ethernet	N
+metal	metal	N
+game	game	N
+gim	game	N
+password	password	N
+kata sandi	password	N
+charger	charger	N
+ojek	motorcycle taxi	N
+lontong	rice cake	N
+ketupat	rice cake	N
+rujak	fruit salad	N
+lumpia	spring roll	N
+krupuk	cracker	N
+kerupuk	cracker	N
+dawet	coconut milk drink	N
+petis	shrimp paste	N
+terasi	shrimp paste	N
+rawon	beef soup	N
+sate	satay	N
+rendang	rendang	N
+martabak	stuffed pancake	N
+gorengan	fried snack	N
+bakso	meatball soup|meatball	N
+sambal	chili sauce	N
+kecap	soy sauce	N
+kudapan	snack	N
+camilan	snack	N
+custard	custard	N
+sagu	sago	N
+pandan	pandan	N
+manggis	mangosteen	N
+cumi-cumi	squid	N
+abon	shredded meat	N
+parsel	gift basket	N
+buron	fugitive	N
+buronan	fugitive	N
+perzinaan	adultery	N
+zina	adultery	N
+honor	fee	N
+hektare	hectare	N
+polemik	controversy	N
+delik	offense	N
+pesantren	Islamic boarding school	N
+santri	Islamic boarding school student	N
+reshuffle	reshuffle	N
+eksekutor	executor	N
+fatwa	fatwa	N
+loyalis	loyalist	N
+birokrat	bureaucrat	N
+hijrah	migration	N
+areal	area	N
+dangdut	dangdut music	N
+interpelasi	interpellation	N
+pecandu	addict	N
+kopilot	copilot	N
+subkontrak	subcontract	N
+penyelia	supervisor	N
+debitor	debtor	N
+bungker	bunker	N
+alumni	alumni	N
+umrah	umrah	N
+ranting	twig	N
+pelatnas	national training camp	N
+pecatur	chess player	N
+offside	offside	N
+tenggat	deadline	N
+grasi	clemency	N
+keikutsertaan	participation	N
+akademia	academia	N
+mushalla	prayer room	N
+musala	prayer room	N
+deflasi	deflation	N
+lembur	overtime	N
+trader	trader	N
+aklamasi	acclamation	N
+boks	box	N
+pembimbing	supervisor|guide	N
+karbondioksida	carbon dioxide	N
+karbon dioksida	carbon dioxide	N
+pereli	rally driver	N
+gokart	go-kart	N
+praduga	presumption	N
+divestasi	divestment	N
+pemodal	investor	N
+politisasi	politicization	N
+kroni	crony	N
+lebaran	Eid	N
+surah	surah	N
+hemoglobin	hemoglobin	N
+maulid	birthday of the Prophet	N
+moda	mode	N
+ketatanegaraan	constitutional law	N
+jins	jeans	N
+alzheimer	Alzheimer's	N
+donatur	donor	N
+elektabilitas	electability	N
+migas	oil and gas	N
+invoice	invoice	N
+provider	provider	N
+makian	insult	N
+segregasi	segregation	N
+gamis	robe	N
+bolpoin	ballpoint pen	N
+minimarket	convenience store	N
+mug	mug	N
+beladiri	martial arts	N
+bela diri	martial arts	N
+profit	profit	N
+teka-teki	puzzle|riddle	N
+hiruk-pikuk	hustle and bustle	N
+ancang-ancang	preparation	N
+unek-unek	complaint	N
+wanti-wanti	warning	N
+unduhan	download	N
+unggahan	upload|post	N
+postingan	post	N
+gawai	gadget	N
+peretas	hacker	N
+peretasan	hacking	N
+surel	email	N
+peramban	browser	N
+pengguna	user	N
+pemindai	scanner	N
+server	server	N
+basisdata	database	N
+basis data	database	N
+perangkat	device	N
+perangkat lunak	software	N
+perangkat keras	hardware	N
+keyboard	keyboard	N
+kecerdasan buatan	artificial intelligence	N
+pembelajaran mesin	machine learning	N
+semester	semester	N
+wisuda	graduation	N
+beasiswa	scholarship	N
+makalah	paper	N
+rektor	rector	N
+magang	internship	N
+bawahan	subordinate	N
+terminal	terminal	N
+vaksin	vaccine	N
+vaksinasi	vaccination	N
+masker	mask	N
+resep	recipe|prescription	N
+diabetes	diabetes	N
+jantung	heart	N
+stroke	stroke	N
+sampo	shampoo	N
+pel	mop	N
+balita	toddler	N
+sepupu	cousin	N
+mertua	parent-in-law	N
+menantu	son-in-law|daughter-in-law	N
+ipar	brother-in-law|sister-in-law	N
+cucu	grandchild	N
+longsor	landslide	N
+tanah longsor	landslide	N
+kebakaran	fire	N
+pemilu	election	N
+bupati	regent	N
+lurah	village head	N
+ziarah	pilgrimage	N
+salat	prayer	N
+kuliah	college|lecture	N
+motor	motorcycle|motor	N
+sepeda motor	motorcycle	N
+jajanan	snack	N
+lowongan	vacancy	N
+lowongan kerja	job vacancy	N
+parkiran	parking lot	N
+tempat parkir	parking lot	N
+neoliberal	neoliberal	ADJ
+terbalik	upside down	ADJ
+fakultatif	optional	ADJ
+traumatis	traumatic	ADJ
+ventral	ventral	ADJ
+lunisolar	lunisolar	ADJ
+lunar	lunar	ADJ
+antarspesies	interspecies	ADJ
+kinan	right-handed	ADJ
+hibrid	hybrid	ADJ
+amis	fishy	ADJ
+antiteror	anti-terror	ADJ
+antikorupsi	anti-corruption	ADJ
+awet	durable	ADJ
+limfoid	lymphoid	ADJ
+klandestin	clandestine	ADJ
+blakblakan	outspoken	ADJ
+sempoyongan	staggering	ADJ
+terluar	outermost	ADJ
+yuridis	juridical	ADJ
+antarlembaga	interagency	ADJ
+mencekam	tense	ADJ
+luring	offline	ADJ
+macet	jammed	ADJ
+jomblo	single	ADJ
+lembap	humid	ADJ
+pusing	dizzy	ADJ
+mual	nauseous	ADJ
+alergi	allergic	ADJ
+melegakan	relieving	ADJ
+galak	fierce	ADJ
+cemas	anxious	ADJ
+membenturkan	bang|bump	V
+terhuyung-huyung	stagger	V
+berima	rhyme	V
+tersandung	stumble over|trip over	V
+menunda-nunda	procrastinate	V
+berdemo	protest|demonstrate	V
+menggoyang-goyangkan	shake	V
+dipelototi	glare at	V
+mengamanatkan	mandate	V
+merapal	recite	V
+dirundung	bully	V
+digarisbawahi	underline	V
+menggarisbawahi	underline	V
+dihadang	block	V
+menghadang	block	V
+dialihbahasakan	translate	V
+mengalihbahasakan	translate	V
+mengusung	carry	V
+menggarap	work on	V
+dilontarkan	express	V
+melontarkan	express	V
+mencuat	emerge	V
+menggodok	deliberate	V
+digodok	deliberate	V
+mewanti-wanti	warn	V
+menoleh	look back	V
+bersilaturahmi	visit	V
+disegani	respect	V
+terbentang	stretch	V
+mengelak	dodge	V
+melafalkan	pronounce	V
+mengepul	billow	V
+mengatasnamakan	act on behalf of	V
+mengiyakan	agree to	V
+mementaskan	stage	V
+tersiar	spread	V
+menggelontorkan	disburse	V
+menaungi	shelter	V
+dijajakan	peddle	V
+menjajakan	peddle	V
+membudidayakan	cultivate	V
+bergelimpangan	lie scattered	V
+dikonsultasikan	consult	V
+berkedudukan	be based	V
+dimenangi	win	V
+berebut	scramble	V
+menyalami	shake hands with	V
+membawahi	supervise	V
+bergotong-royong	work together	V
+meluluhlantakkan	devastate	V
+bersikukuh	insist	V
+mengamini	agree with	V
+diserbu	attack	V
+menganga	gape	V
+berorganisasi	organize	V
+menindaklanjuti	follow up on	V
+ditindaklanjuti	follow up on	V
+mencampuri	interfere in	V
+dikaji	study	V
+mengkaji	study	V
+mondar-mandir	pace back and forth	V
+berduyun-duyun	flock	V
+mengunduh	download	V
+mengunggah	upload	V
+unduh	download	V
+unggah	upload	V
+meretas	hack	V
+memposting	post	V
+memindai	scan	V
+menyalin	copy	V
+menempel	stick	V
+mencetak	print	V
+mengirimkan	send	V
+parkir	park	V
+memarkir	park	V
+belanja	shop	V
+mudik	go back to one's hometown	V
+salat	pray	V
+cicil	pay in installments	V
+mencicil	pay in installments	V
+semata	merely	ADV
+semata-mata	merely	ADV
+mati-matian	desperately	ADV
+beratus-ratus	hundreds of	ADV
+notabene	in fact	ADV
+sepertinya	apparently	ADV
+kalaupun	even if	CONJ
+gara-gara	because of	CONJ
+salam	greetings|regards	N
+salin	copy	V
+amin	amen	N
+# Ejaan tidak baku -> baku (kelas BAKU), diganti sebelum penerjemahan
+udah	sudah	BAKU
+udh	sudah	BAKU
+sdh	sudah	BAKU
+blm	belum	BAKU
+belom	belum	BAKU
+nggak	tidak	BAKU
+ngga	tidak	BAKU
+gak	tidak	BAKU
+ga	tidak	BAKU
+enggak	tidak	BAKU
+tdk	tidak	BAKU
+gue	saya	BAKU
+gw	saya	BAKU
+elo	kamu	BAKU
+kalo	kalau	BAKU
+klo	kalau	BAKU
+kayak	seperti	BAKU
+kayaknya	sepertinya	BAKU
+banget	sekali	BAKU
+aja	saja	BAKU
+doang	saja	BAKU
+emang	memang	BAKU
+gimana	bagaimana	BAKU
+gmn	bagaimana	BAKU
+tau	tahu	BAKU
+trus	lalu	BAKU
+terus-terusan	terus-menerus	BAKU
+abis	habis	BAKU
+bener	benar	BAKU
+temen	teman	BAKU
+pengen	ingin	BAKU
+pingin	ingin	BAKU
+pengin	ingin	BAKU
+ngomong	berbicara	BAKU
+ngasih	memberi	BAKU
+nyari	mencari	BAKU
+nyuci	mencuci	BAKU
+bikin	membuat	BAKU
+pake	memakai	BAKU
+liat	lihat	BAKU
+ngeliat	melihat	BAKU
+denger	dengar	BAKU
+dateng	datang	BAKU
+nyampe	sampai	BAKU
+ngerti	mengerti	BAKU
+dapet	dapat	BAKU
+yg	yang	BAKU
+dgn	dengan	BAKU
+utk	untuk	BAKU
+krn	karena	BAKU
+jgn	jangan	BAKU
+sm	sama	BAKU
+bgt	sekali	BAKU
+tp	tetapi	BAKU
+skrg	sekarang	BAKU
+didepan	di depan	BAKU
+diatas	di atas	BAKU
+dibawah	di bawah	BAKU
+didalam	di dalam	BAKU
+diluar	di luar	BAKU
+dibelakang	di belakang	BAKU
+disamping	di samping	BAKU
+disebelah	di sebelah	BAKU
+diantara	di antara	BAKU
+ditengah	di tengah	BAKU
+dirumah	di rumah	BAKU
+kerumah	ke rumah	BAKU
+disekolah	di sekolah	BAKU
+kesekolah	ke sekolah	BAKU
+dikantor	di kantor	BAKU
+kekantor	ke kantor	BAKU
+dikamar	di kamar	BAKU
+kekamar	ke kamar	BAKU
+dikampus	di kampus	BAKU
+kekampus	ke kampus	BAKU
+dijalan	di jalan	BAKU
+dipasar	di pasar	BAKU
+kepasar	ke pasar	BAKU
+disini	di sini	BAKU
+disana	di sana	BAKU
+disitu	di situ	BAKU
+dimana	di mana	BAKU
+kemana	ke mana	BAKU
+darimana	dari mana	BAKU
+keatas	ke atas	BAKU
+kebawah	ke bawah	BAKU
+kedalam	ke dalam	BAKU
+aktifitas	aktivitas	BAKU
+apotik	apotek	BAKU
+resiko	risiko	BAKU
+sistim	sistem	BAKU
+ijin	izin	BAKU
+nasehat	nasihat	BAKU
+kwalitas	kualitas	BAKU
+praktek	praktik	BAKU
+hakekat	hakikat	BAKU
+jadual	jadwal	BAKU
+antri	antre	BAKU
+lembab	lembap	BAKU
+hektar	hektare	BAKU
+handal	andal	BAKU
+silahkan	silakan	BAKU
+nih	-	BAKU
+dong	-	BAKU
+deh	-	BAKU
+sih	-	BAKU
+lho	-	BAKU

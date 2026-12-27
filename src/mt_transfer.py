@@ -321,6 +321,7 @@ class Dictionary:
         self.mwe = {}          # tuple kata -> kelas
         self.n_rows = 0
         self.roots = {}        # akar -> kata kerja berimbuhan (beli -> membeli)
+        self.baku = {}         # ejaan tidak baku -> baku (udah -> sudah, didepan -> di depan); kelas BAKU di TSV
 
     def build_roots(self, stemmer):
         """Indeks akar kata kerja agar 'beli', 'dibeli', 'belikan' menemukan entri 'membeli'."""
@@ -350,6 +351,7 @@ class Dictionary:
                 if (c, pos) not in self.entries[w]:
                     self.entries[w].append((c, pos))
         self.mwe.update(extra.mwe)
+        self.baku.update(extra.baku)
         self.n_rows += extra.n_rows
         return self
 
@@ -377,6 +379,9 @@ class Dictionary:
                 if len(cols) < 2:
                     continue
                 pos = cols[2].strip() if len(cols) > 2 and cols[2].strip() else "?"
+                if pos == "BAKU":
+                    d.baku[cols[0].strip().lower()] = [] if cols[1].strip() == "-" else cols[1].split()
+                    continue
                 d.add(cols[0], [c.strip() for c in cols[1].split("|") if c.strip()], pos)
         return d
 
@@ -1710,7 +1715,7 @@ class Translator:
         letters = [c for c in raw if c.isalpha()]
         if letters and all(c.isupper() for c in letters):
             raw = raw.lower()
-        toks = basic_tokenize(raw)
+        toks = self._bakukan(basic_tokenize(raw))
         items = []                                   # (teks, reduplikasi, tag terpaksa)
         for t in toks:
             low = t.lower()
@@ -1718,6 +1723,12 @@ class Translator:
                 a, _, b = low.partition("-")
                 if a == b and a:
                     items.append((t.split("-")[0], True, None))
+                    continue
+                akhir = b[len(a):] if a and b.startswith(a) else ""
+                if akhir in CLITICS_SPLIT:           # paru-parunya -> paru-paru nya; rahasia-rahasiamu -> rahasia (jamak) mu
+                    utuh = a + "-" + a in self.dic
+                    items.append((t[:2 * len(a) + 1] if utuh else t[:len(a)], not utuh, None))
+                    items.append((akhir, False, "PRK"))
                     continue
             items.append((t, False, None))
         # ungkapan multikata dari kamus
@@ -1781,6 +1792,17 @@ class Translator:
         redup = [x[1] for x in out]
         forced = {i: x[2] for i, x in enumerate(out) if x[2]}
         return words, redup, forced
+
+    def _bakukan(self, toks):
+        """Ganti ejaan tidak baku dengan bentuk bakunya; satu kata bisa menjadi dua (didepan -> di depan)
+        atau hilang (partikel nih, dong)."""
+        out = []
+        for t in toks:
+            ganti = getattr(self.dic, "baku", {}).get(t.lower())
+            if ganti and t[:1].isupper():
+                ganti = [ganti[0].capitalize()] + ganti[1:]
+            out += [t] if ganti is None else ganti
+        return out if any(w[:1].isalnum() for w in out) else toks
 
     def _known(self, low):
         return low in self.dic or self.tagger.is_known(low)

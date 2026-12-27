@@ -2,12 +2,13 @@
 
 Tanggal: 27 Desember 2026.
 
-Ada empat putaran perbaikan:
+Ada lima putaran perbaikan:
 
 - **Putaran 1** (bagian 1–8): aturan, kamus, tagger, dan parser. Versi sebelumnya ada di `arsip/versi_lama/`.
 - **Putaran 2** (bagian A–G): fokus menaikkan BLEU. Hasil putaran 1 ada di `arsip/versi_2/`.
 - **Putaran 3** (bagian P1–P6): lima prioritas perbaikan dari `KEMAMPUAN_MODEL.md`. Hasil putaran 2 ada di `arsip/versi_3/`.
-- **Putaran 4** (bagian Q1–Q4): kamus gkamus-id-en dan pelatihan di GPU. Hasil putaran 3 ada di `arsip/versi_4/`. **Ini versi yang terpasang sekarang.**
+- **Putaran 4** (bagian Q1–Q4): kamus gkamus-id-en dan pelatihan di GPU. Hasil putaran 3 ada di `arsip/versi_4/`.
+- **Putaran 5**: 340 entri kamus, 107 ejaan tidak baku, dan kata ulang berakhiran. Kata tak dikenal berkurang, BLEU praktis tetap. Rincian ada di `HANDOFF.md` bagian 1; hasil putaran 4 ada di `arsip/versi_5/`. **Ini versi yang terpasang sekarang.**
 
 > **Struktur folder dirapikan setelah putaran 3.** Nama berkas di dokumen ini memakai lokasi lama. Sekarang `mt_*.py` ada di `src/`, skrip data dan `setel_bobot.py` di `skrip/`, lembar penilaian di `penilaian/`, `hasil_batch.tsv` di `hasil/`, dan folder `versi_*` di `arsip/`. Pada saat yang sama ditambahkan arah Inggris → Indonesia; lihat `HANDOFF.md`.
 

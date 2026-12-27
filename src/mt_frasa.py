@@ -578,7 +578,7 @@ class HybridTranslator:
         """Kata yang tidak ada di tabel frasa dicari di kamus (dengan stemming)."""
         tab = self.dec_a.pt.table
         for t in set(toks):
-            if (t,) not in tab and t.isalpha():
+            if (t,) not in tab and t.replace("-", "").isalpha():
                 c, ok = self.base.candidates(t, None)
                 if ok:
                     tab[(t,)] = [(tuple(tok_en(e)), (s, -1.0, s, -1.0)) for e, s in c[:4] if e]
