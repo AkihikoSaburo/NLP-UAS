@@ -1,0 +1,3 @@
+# Opsional: pelatihan di GPU NVIDIA (driver CUDA 13). Untuk driver CUDA 12, ganti menjadi cupy-cuda12x[ctk].
+# Tanpa ini pelatihan otomatis memakai CPU. Aplikasi tidak memerlukannya.
+cupy-cuda13x[ctk]
