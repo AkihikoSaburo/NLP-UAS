@@ -1,4 +1,4 @@
-"""Latih model Inggris -> Indonesia (beberapa detik). Perlu model/model_penerjemah.pkl.
+"""Latih model Inggris -> Indonesia (beberapa detik).
 
   python skrip/latih_enid.py
 """
@@ -12,7 +12,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."
 from mt_core import PCFG, HMMTagger, ProbCYK, basic_tokenize
 from mt_enid import ROOT, PenerjemahENID
 from mt_eval import clean_ptb, ptb_split
-from mt_transfer import BigramLM
+from mt_transfer import BigramLM, Dictionary
 
 
 def muat_treebank():
@@ -29,14 +29,14 @@ def muat_treebank():
 
 
 def latih():
-    with open(os.path.join(ROOT, "model", "model_penerjemah.pkl"), "rb") as f:
-        iden = pickle.load(f)
+    # hanya kamus inti: arti gkamus yang dibalik menurunkan BLEU arah ini (81 -> 75 pada data templat)
+    dic = Dictionary.from_tsv(os.path.join(ROOT, "data", "kamus_id_en.tsv")).add_tsv(os.path.join(ROOT, "data", "kamus_tambahan.tsv"))
     train, _, _ = ptb_split([t for t in (clean_ptb(s) for s in muat_treebank()) if t])
     with open(os.path.join(ROOT, "data", "korpus_paralel_latih.tsv"), encoding="utf-8") as f:
         pairs = [l.rstrip("\n").split("\t")[:2] for l in f if "\t" in l]
     tagger = HMMTagger(k_trans=0.01).fit([t.pos() for t in train])
     lm = BigramLM().fit([basic_tokenize(i) for i, _ in pairs])
-    m = PenerjemahENID(tagger, ProbCYK(PCFG().fit(train)), lm).latih_leksikon(iden.dic, pairs)
+    m = PenerjemahENID(tagger, ProbCYK(PCFG().fit(train)), lm).latih_leksikon(dic, pairs)
     with open(os.path.join(ROOT, "model", "model_enid.pkl"), "wb") as f:
         pickle.dump(m, f)
     return m

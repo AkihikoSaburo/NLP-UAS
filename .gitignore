@@ -18,3 +18,6 @@ arsip/
 
 # sisa ekstensi VS Code (Java/Azure "modernize"), bukan bagian proyek
 .github/modernize/
+
+# gkamus-id-en: lisensi tidak dicantumkan, unduh dengan skrip/siapkan_gkamus.py
+data/asli/gkamus_*.tsv

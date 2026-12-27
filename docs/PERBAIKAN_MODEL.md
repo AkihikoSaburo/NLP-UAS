@@ -2,13 +2,72 @@
 
 Tanggal: 27 Desember 2026.
 
-Ada tiga putaran perbaikan:
+Ada empat putaran perbaikan:
 
 - **Putaran 1** (bagian 1–8): aturan, kamus, tagger, dan parser. Versi sebelumnya ada di `arsip/versi_lama/`.
 - **Putaran 2** (bagian A–G): fokus menaikkan BLEU. Hasil putaran 1 ada di `arsip/versi_2/`.
-- **Putaran 3** (bagian P1–P6): lima prioritas perbaikan dari `KEMAMPUAN_MODEL.md`. Hasil putaran 2 ada di `arsip/versi_3/`. **Ini versi yang terpasang sekarang.**
+- **Putaran 3** (bagian P1–P6): lima prioritas perbaikan dari `KEMAMPUAN_MODEL.md`. Hasil putaran 2 ada di `arsip/versi_3/`.
+- **Putaran 4** (bagian Q1–Q4): kamus gkamus-id-en dan pelatihan di GPU. Hasil putaran 3 ada di `arsip/versi_4/`. **Ini versi yang terpasang sekarang.**
 
 > **Struktur folder dirapikan setelah putaran 3.** Nama berkas di dokumen ini memakai lokasi lama. Sekarang `mt_*.py` ada di `src/`, skrip data dan `setel_bobot.py` di `skrip/`, lembar penilaian di `penilaian/`, `hasil_batch.tsv` di `hasil/`, dan folder `versi_*` di `arsip/`. Pada saat yang sama ditambahkan arah Inggris → Indonesia; lihat `HANDOFF.md`.
+
+# Putaran 4: gkamus-id-en dan GPU
+
+## Q1. Hasil pada data uji
+
+| BLEU | Putaran 3 | Putaran 4 | Rentang selisih 95% |
+|---|---:|---:|---|
+| Tatoeba uji baru, 1.000 | 45,1 | 45,2 | −0,5 sampai +0,8 |
+| Tatoeba uji lama, 500 | 34,2 | 34,4 | −0,5 sampai +1,0 |
+| Berita ALT, 400 | 21,6 | 21,7 | −0,4 sampai +0,9 |
+| Berita GlobalVoices, 305 | 17,4 | **18,3** | 0,0 sampai +1,6 |
+| Wikipedia, 500 | **21,2** | 19,7 | **−2,2 sampai −0,8** |
+| Alami, 45 | 70,0 | 72,3 | 0,0 sampai +6,8 |
+| Uji buta templat, 300 | 97,7 | 97,7 | tetap |
+| Berita ALT, parsing saja | 9,0 | **10,3** | +1,1 sampai +2,3 |
+| Tatoeba uji baru, parsing saja | 22,0 | **22,6** | +0,1 sampai +1,1 |
+
+- **Manfaat utamanya kosakata, bukan BLEU.** Kalimat dengan kata tak dikenal pada lima set uji nyata turun dari 465 menjadi 255 (dari 2.705).
+- **Wikipedia turun, dan penurunannya nyata.** Di data dev Wikipedia justru naik (21,6 → 22,1), sehingga penyebabnya belum diketahui. Tidak ada penyetelan memakai data uji untuk menutupinya.
+- Skenario aplikasi 34 dari 35, sebelumnya 33. Arah Inggris → Indonesia tetap (81,2 pada templat).
+
+## Q2. Kamus
+
+Kata kunci naik dari 1.958 menjadi 21.458: 1.961 kata kamus inti dan 19.497 kata gkamus-id-en. Kata yang sudah ada di kamus inti tidak ditimpa. Dari 29.692 kata gkamus yang dibuang antara lain:
+
+- arti yang bukan kata Inggris umum atau lebih dari tiga kata;
+- nama dan kata Inggris, karena "Bilal" sempat diterjemahkan menjadi *The muezzin*;
+- kata yang muncul sedikitnya 10 kali di data latih Tatoeba.
+
+Arti yang juga ada di WordNet Bahasa didahulukan. Tiga kata ditambahkan manual: *teropong*, *skripsi*, dan *meresmikan*. Arti gkamus belum diperiksa orang satu per satu.
+
+| BLEU dev | Tanpa gkamus | Dengan gkamus |
+|---|---:|---:|
+| Tatoeba dev / dev2 | 37,9 / 48,2 | 38,4 / 48,6 |
+| Berita / Wikipedia | 14,7 / 21,6 | 15,2 / 22,1 |
+
+Dicoba tetapi tidak dipakai karena di dev tidak lebih baik: menghitung kemunculan kata di semua data latih, dan tidak memasukkan gkamus ke tabel frasa. Membalik gkamus untuk arah Inggris → Indonesia menurunkan BLEU templat dari 81,2 ke 75,0, jadi arah itu tetap memakai kamus inti.
+
+## Q3. Pelatihan di GPU
+
+`src/mt_gpu.py` menggantikan perulangan Python pada EM (IBM Model 1 dan penjajaran dua arah tabel frasa) dengan operasi larik: CuPy di GPU, NumPy di CPU.
+
+| Tahap (RTX 2050, i5-13420H) | Sebelum | GPU | CPU |
+|---|---:|---:|---:|
+| Satu arah penjajaran, 82.093 pasang | – | 1,2 dtk | 4,4 dtk |
+| IBM Model 1, 8.000 pasang | 6,6 dtk | 0,2 dtk | 0,4 dtk |
+| Tabel frasa dan model bahasa, tanpa penerjemahan data latih | sekitar 216 dtk | sekitar 38 dtk | tidak diukur |
+
+- Penjajaran GPU dan CPU sama persis pada seluruh data latih. Terhadap kode lama berbeda 9 dari 8.000 kalimat, dan BLEU dev berselisih paling banyak 0,01.
+- **Sebagian besar percepatan berasal dari operasi larik, bukan dari GPU.** Tahap terlama sekarang adalah menerjemahkan 34.143 kalimat latih dengan parser CYK (92–123 detik), dan tahap itu tetap di CPU.
+- Peringatan: `cupy.maximum.at` membulatkan float64 lewat float32. Jangan dipakai untuk membandingkan nilai secara persis.
+
+## Q4. Yang belum beres
+
+- *"Teropong itu mahal"* → *"That binoculars is expensive"*; seharusnya *Those binoculars are*.
+- *"memakai obeng"* → *wears a screwdriver*; makna "memakai" belum bergantung pada bendanya.
+
+---
 
 # Putaran 3: prioritas perbaikan
 

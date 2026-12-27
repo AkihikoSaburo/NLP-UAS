@@ -2,7 +2,7 @@
 """
 mt_frasa.py -- komponen statistik berbasis frasa (tanpa deep learning).
 
-  1. Aligner     : IBM Model 1 + prior diagonal (Dyer dkk., 2013), dua arah, digabung grow-diag-final-and
+  1. Penjajaran  : IBM Model 1 + prior diagonal (Dyer dkk., 2013) dari mt_gpu, dua arah, digabung grow-diag-final-and
   2. PhraseTable : ekstraksi frasa + peluang dua arah + bobot leksikal (Koehn dkk., 2003)
   3. TrigramLM   : bigram/trigram Kneser-Ney terinterpolasi
   4. Decoder     : pencarian beam dengan penyusunan ulang terbatas, model log-linear
@@ -11,6 +11,8 @@ import heapq
 import math
 import re
 from collections import Counter, defaultdict
+
+from mt_gpu import jajarkan
 
 _TOK = re.compile(r"\d+(?:[.,:]\d+)*|[^\W\d_]+(?:['-][^\W\d_]+)*|[^\w\s]", re.UNICODE)
 FEATURES = ("p_ef", "p_fe", "lex_ef", "lex_fe", "lm", "kata", "frasa", "jarak", "oov", "sama", "hilang", "tambah")
@@ -36,61 +38,6 @@ def _isi(w, stop):
 def tok_en(s):
     s = s.replace("\u2019", "'").replace("\u201c", '"').replace("\u201d", '"')
     return [w.lower() for w in _TOK.findall(s)]
-
-
-class Aligner:
-    """t(e|f) dengan prior posisi diagonal; fs/es: list token."""
-
-    def __init__(self, tension=4.0, p0=0.08, same=0.0):
-        self.tension, self.p0, self.same = tension, p0, same
-
-    def fit(self, pairs, iterations=5):
-        self.t = defaultdict(dict)
-        for fs, es in pairs:
-            for f in set(fs) | {None}:
-                d = self.t[f]
-                for e in es:
-                    d[e] = 1.0
-        for f, d in self.t.items():
-            n = len(d)
-            for e in d:
-                d[e] = (1.0 / n) * (50 if self.same and e == f else 1)
-        for _ in range(iterations):
-            cnt = defaultdict(lambda: defaultdict(float))
-            for fs, es in pairs:
-                m, n = len(fs), len(es)
-                for j, e in enumerate(es):
-                    pr = self._prior(j, n, m)
-                    sc = [self.t[f][e] * pr[i] for i, f in enumerate(fs)]
-                    s0 = self.t[None][e] * self.p0
-                    z = sum(sc) + s0
-                    cnt[None][e] += s0 / z
-                    for i, f in enumerate(fs):
-                        cnt[f][e] += sc[i] / z
-            self.t = defaultdict(dict)
-            for f, d in cnt.items():
-                z = sum(d.values()) + 0.01 * len(d)
-                self.t[f] = {e: (c + 0.01) / z for e, c in d.items()}
-        return self
-
-    def _prior(self, j, n, m):
-        w = [math.exp(-self.tension * abs((i + .5) / m - (j + .5) / n)) for i in range(m)]
-        z = sum(w)
-        return [(1 - self.p0) * x / z for x in w]
-
-    def align(self, fs, es):
-        out = set()
-        m, n = len(fs), len(es)
-        for j, e in enumerate(es):
-            pr = self._prior(j, n, m)
-            best, arg = self.t[None].get(e, 1e-9) * self.p0, None
-            for i, f in enumerate(fs):
-                v = self.t.get(f, {}).get(e, 1e-9) * pr[i]
-                if v > best:
-                    best, arg = v, i
-            if arg is not None:
-                out.add((arg, j))
-        return out
 
 
 def symmetrize(a, b, m, n):
@@ -140,13 +87,13 @@ class PhraseTable:
     def fit(self, pairs, maxlen=5, top=15, iterations=5, same=False, extra=(), weights=None, stop=STOP_ID, min_count=0.0):
         """pairs: [(token sumber, token sasaran)]; extra: entri kamus [(frasa sumber, frasa sasaran)];
         weights: bobot tiap pasangan (data luar ranah < 1); min_count: frasa > 1 kata di bawah nilai ini dibuang."""
-        fe = Aligner(same=same).fit(pairs, iterations)
-        ef = Aligner(same=same).fit([(e, f) for f, e in pairs], iterations)
+        fe = jajarkan(pairs, iterations, same)
+        ef = jajarkan([(e, f) for f, e in pairs], iterations, same)
         cnt, cf, ce, lw = Counter(), Counter(), Counter(), Counter()
         lf, le = Counter(), Counter()
         for no, (fs, es) in enumerate(pairs):
             wt = weights[no] if weights else 1.0
-            al = symmetrize(fe.align(fs, es), {(i, j) for j, i in ef.align(es, fs)}, len(fs), len(es))
+            al = symmetrize(fe[no], {(i, j) for j, i in ef[no]}, len(fs), len(es))
             for i, j in al:
                 lw[(fs[i], es[j])] += wt; lf[fs[i]] += wt; le[es[j]] += wt
             for i1, i2, j1, j2 in extract(fs, es, al, maxlen):

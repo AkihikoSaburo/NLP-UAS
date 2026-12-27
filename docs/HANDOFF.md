@@ -4,18 +4,18 @@ Per 27 Desember 2026. Dokumen ini untuk siapa pun yang melanjutkan proyek.
 
 ## 1. Kondisi sekarang
 
-- Aplikasi, model, notebook, dan inferensi batch berjalan. Versi terpasang adalah **putaran 3**, ditambah arah Inggris → Indonesia dan web dua arah buatan anggota kelompok.
-- Notebook terakhir dijalankan penuh: 53 sel kode, 0 error. Skornya bisa bergeser sekitar 0,1 poin antarproses latih; model yang terpasang adalah model putaran 3 semula, sesuai angka di dokumen ini.
+- Aplikasi, model, notebook, dan inferensi batch berjalan. Versi terpasang adalah **putaran 4** (kamus gkamus-id-en dan pelatihan di GPU), ditambah arah Inggris → Indonesia dan web dua arah buatan anggota kelompok.
+- Notebook terakhir dijalankan penuh: 55 sel kode, 0 error. Model yang terpasang adalah hasil notebook itu, sesuai angka di dokumen ini.
 - **Yang menunggu orang:** penilaian manusia dan verifikasi data uji belum diisi (bagian 5).
 
 | Ukuran utama | Hasil |
 |---|---:|
-| BLEU Tatoeba (percakapan), 1.000 kalimat uji baru | 45,1 |
-| BLEU Tatoeba, 500 kalimat uji lama | 34,2 |
-| BLEU berita ALT, 400 kalimat (sumbernya tidak pernah dilatih) | 21,6 |
-| BLEU kalimat alami buatan tangan, 45 kalimat | 70,0 |
+| BLEU Tatoeba (percakapan), 1.000 kalimat uji baru | 45,2 |
+| BLEU Tatoeba, 500 kalimat uji lama | 34,4 |
+| BLEU berita ALT, 400 kalimat (sumbernya tidak pernah dilatih) | 21,7 |
+| BLEU kalimat alami buatan tangan, 45 kalimat | 72,3 |
 | Akurasi POS tagger / F1 parser | 93,29% / 78,8% |
-| Skenario aplikasi / uji antarmuka | 33 dari 35 / 11 dari 11 |
+| Skenario aplikasi / uji antarmuka | 34 dari 35 / 11 dari 11 |
 
 Rincian kemampuan ada di `KEMAMPUAN_MODEL.md`. Riwayat perubahan dan percobaan yang gagal ada di `PERBAIKAN_MODEL.md`.
 
@@ -45,11 +45,13 @@ Kalimat → tagger HMM trigram → parser PCFG/CYK → aturan transfer + kamus +
 | `src/mt_core.py` | Praproses, tagger, PCFG, parser CYK, BLEU dan chrF |
 | `src/mt_transfer.py` | Kamus, IBM Model 1, bigram, aturan transfer, `Translator` (jalur parsing) |
 | `src/mt_frasa.py` | Tabel frasa, trigram, *decoder*, `VerbRepair`, `HybridTranslator` (model akhir) |
+| `src/mt_gpu.py` | Pelatihan penjajaran kata di GPU (CuPy) atau CPU (NumPy) |
 | `src/mt_enid.py` | Arah Inggris → Indonesia |
 | `src/mt_eval.py` | Evaluasi terjemahan dan uji skenario |
 | `app_penerjemah.py`, `inferensi_batch.py` | Aplikasi web dan baris perintah |
 | `skrip/buat_data.py` | Data templat |
 | `skrip/siapkan_*.py` | Mengunduh dan membagi data |
+| `skrip/siapkan_gkamus.py` | Mengunduh dan membersihkan gkamus-id-en |
 | `skrip/setel_bobot.py` | Menyetel bobot tabel frasa pada data dev |
 | `skrip/latih_enid.py`, `skrip/evaluasi_dua_arah.py` | Melatih arah Inggris → Indonesia dan mengukur kedua arah |
 | `skrip/buat_kamus_besar.py` | Membuat `data/kamus_besar.tsv` dari WordNet Bahasa |
@@ -75,7 +77,7 @@ Kamus besar **sengaja tidak dipakai untuk Indonesia → Inggris**. Pada data dev
 > **Notebook menulis ulang berkas `.py`** dan `data/kamus_tambahan.tsv` lewat sel `%%writefile`. Setelah mengubah berkas itu, jalankan `python skrip/samakan_notebook.py`. Kalau tidak, perubahannya hilang saat notebook dijalankan.
 
 1. Ubah kode atau kamus, lalu jalankan `python skrip/samakan_notebook.py`.
-2. Jalankan notebook dari awal sampai akhir. Terakhir butuh sekitar 13 menit. Kedua model dan `hasil/hasil_batch.tsv` diperbarui otomatis.
+2. Jalankan notebook dari awal sampai akhir. Terakhir butuh sekitar 9 menit dengan GPU. Kedua model dan `hasil/hasil_batch.tsv` diperbarui otomatis.
 3. Cek bagian "Ringkasan" di akhir notebook.
 
 Catatan:
@@ -98,7 +100,7 @@ Catatan:
 
 1. Pola "nomina + itu + predikat" di jalur gabungan: *"Tim itu hebat sekali"* → *"That team great once"*. Jalur parsing menanganinya lebih baik.
 2. Kata bantu yang hilang: *"The book I bought yesterday been lost"*.
-3. Kosakata berita, misalnya "meresmikan" dan "skripsi".
+3. Terjemahan ensiklopedia: BLEU Wikipedia turun 1,5 poin di putaran 4 dan penyebabnya belum diketahui.
 4. Kata isi yang hilang: *"Saya melihat tanda di sana"* → *"I saw the there"*. Perbaikan di putaran 3 belum terukur hasilnya.
 5. Arah Inggris → Indonesia: kata bantu dan kata tanya masih sering salah (*"How many languages are spoken in Malta?"*). Tabel frasa seperti arah sebaliknya kemungkinan paling membantu.
 
@@ -112,10 +114,10 @@ Catatan:
 
 ## 7. Yang perlu ditulis jujur di laporan
 
-- **Kenaikan BLEU terutama datang dari tabel frasa, bukan dari parsing.** Pada 1.000 kalimat uji baru, parsing saja mendapat 22,0 dan model akhir 45,1. Ini penting karena judul proyeknya *probabilistic parsing*.
-- Pada 45 kalimat alami, parsing saja justru lebih baik: 78,7 lawan 70,0.
+- **Kenaikan BLEU terutama datang dari tabel frasa, bukan dari parsing.** Pada 1.000 kalimat uji baru, parsing saja mendapat 22,6 dan model akhir 45,2. Ini penting karena judul proyeknya *probabilistic parsing*.
+- Pada 45 kalimat alami, parsing saja justru lebih baik: 78,7 lawan 72,3.
 - BLEU 97–99 hanya berlaku untuk kalimat templat yang mirip data latih.
-- Dua skenario yang gagal adalah S03 (*He bought a new car*) dan S05 (*The child plays ball*). Terjemahannya wajar tetapi berbeda dari jawaban harapan, dan jawaban harapannya sengaja tidak diubah.
+- Skenario yang gagal adalah S03 (*He bought a new car*). Terjemahannya wajar tetapi berbeda dari jawaban harapan, dan jawaban harapannya sengaja tidak diubah.
 
 ## 8. Versi lama, git, dan penyimpanan
 
@@ -128,11 +130,12 @@ Catatan:
 
 - **Perhatikan penomorannya:** folder `versi_N` berisi hasil putaran sebelum N.
 - Commit untuk versi lama dibuat belakangan dari folder arsip, jadi tanggal commit bukan tanggal pengerjaannya. Kode anggota kelompok ada di cabang `dua-arah`.
-- **Model tidak masuk git.** Ukurannya 119 MB, melebihi batas 100 MB per berkas di GitHub, jadi dibagikan terpisah. Model versi lama hanya ada di `arsip/`, jangan dihapus kalau masih dibutuhkan.
-- Ketiga arsip bisa langsung dijalankan, misalnya `python arsip/versi_3/inferensi_batch.py masukan.txt`.
+- **Model tidak masuk git.** Ukurannya 122 MB, melebihi batas 100 MB per berkas di GitHub, jadi dibagikan terpisah. Model versi lama hanya ada di `arsip/`, jangan dihapus kalau masih dibutuhkan.
+- Hasil putaran 3 disimpan di `arsip/versi_4/` (lengkap dengan modelnya).
+- Semua arsip bisa langsung dijalankan, misalnya `python arsip/versi_3/inferensi_batch.py masukan.txt`.
 - `arsip/paket_teman_2026-12-27/` adalah paket asli dari anggota kelompok. Isinya sudah digabungkan.
 - Model berformat pickle. Buka hanya berkas model dari sumber yang dipercaya.
 
 ## 9. Sumber data
 
-ICON, sampel Penn Treebank (NLTK), WordNet Bahasa (OMW 1.4; lisensi di `data/LICENSE_wordnet_bahasa.txt`) dan Princeton WordNet 3.0, Tatoeba (CC BY 2.0 FR), GlobalVoices v2018q4 dan wikimedia v20230407 (CC BY-SA 4.0) melalui OPUS, serta Asian Language Treebank dari NICT (CC BY 4.0). Untuk OPUS, sitasi J. Tiedemann (2012), LREC.
+ICON, sampel Penn Treebank (NLTK), gkamus-id-en (HuggingFace yudhaht/gkamus-id-en; **lisensi tidak dicantumkan**, jadi tidak dimasukkan ke git), WordNet Bahasa (OMW 1.4; lisensi di `data/LICENSE_wordnet_bahasa.txt`) dan Princeton WordNet 3.0, Tatoeba (CC BY 2.0 FR), GlobalVoices v2018q4 dan wikimedia v20230407 (CC BY-SA 4.0) melalui OPUS, serta Asian Language Treebank dari NICT (CC BY 4.0). Untuk OPUS, sitasi J. Tiedemann (2012), LREC.

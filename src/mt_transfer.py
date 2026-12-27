@@ -18,6 +18,7 @@ from collections import Counter, defaultdict
 
 from nltk import Tree
 
+from mt_gpu import em_ibm1
 from mt_core import (HMMTagger, TrigramTagger, PCFG, ProbCYK, _is_preterminal, basic_tokenize,
                      is_punct, normalize_text)
 
@@ -65,7 +66,7 @@ IRREGULAR_PLURALS = {
 UNCOUNTABLE = {"rice", "water", "milk", "coffee", "tea", "bread", "money", "food", "weather",
                "rain", "sugar", "salt", "oil", "meat", "homework", "music", "traffic",
                "information", "news", "advice", "luggage", "furniture", "fish food",
-               "pants", "glasses", "shoes", "scissors", "clothes", "stairs", "noodles", "vegetables",
+               "pants", "glasses", "shoes", "scissors", "binoculars", "sunglasses", "jeans", "shorts", "pliers", "savings", "goods", "clothes", "stairs", "noodles", "vegetables",
                "help", "health", "work", "love", "life", "trash", "snow", "gold", "ice", "juice", "beer", "wine",
                "electricity", "energy", "patience", "time", "breakfast", "lunch", "dinner", "tennis", "soccer",
                "football", "basketball", "medicine", "peace", "freedom", "happiness", "truth", "politics",
@@ -255,24 +256,27 @@ MWE_TAG = {"N": "NNO", "ADV": "ADV", "PREP": "PPO", "CONJ": "CSN", "ADJ": "ADJ",
            "PRON": "PRN", "REL": "PRR", "DET": "KUA", "V": {"VBT", "VBI"}, "AUX": "TAME"}
 
 
-def clean_gkamus_entry(text):
-    """Membersihkan satu entri mentah gkamus: nomor makna, keterangan dalam kurung,
-    rujukan silang 'see ...'. Mengembalikan list (kandidat, kelas_kata)."""
+def clean_gkamus_entry(text, word=None):
+    """Membersihkan satu entri mentah gkamus: nomor makna, keterangan dalam kurung, singkatan (s.t., k.o.),
+    subentri ("sepeda-balap racing bicycle"), dan rujukan silang "see ...". Mengembalikan list (kandidat, kelas_kata)."""
     t = str(text)
-    if re.match(r"^\s*(\d+\.\s*)?see\b", t, flags=re.I):
-        return []
-    t = re.sub(r"\([^)]*\)", " ", t)
-    t = re.sub(r"\[[^\]]*\]", " ", t)
-    t = re.sub(r"\bsee\b.*$", " ", t, flags=re.I)
-    t = re.sub(r"(?:(?<=\s)|^)\d+[.)]\s*", ";", t)
+    if word:
+        t = re.split(r"(?<![\w-])%s\s*[-/]" % re.escape(word), t, maxsplit=1, flags=re.I)[0]
+    t = re.sub(r"\([^)]*\)|\[[^\]]*\]|^\s*/[^/]*/", " ", t)
+    t = re.sub(r"\bsee\s+[A-Z-]{2,}.*$|^\s*(?:\d+\.?\s*)?see\b.*$|\bsee\b\s*\.*\s*$", " ", t)
+    t = re.sub(r"\b(?:esp|e\.g|i\.e|etc)\..*?(?=\s\d+[.)]?\s|$)", ";", t)     # keterangan sampai makna berikutnya
+    t = re.sub(r"\b(?:k\.o|s\.w)\.", " ", t)
+    t = re.sub(r"(?:(?<=\s)|^)\d+(?:\.\d+)*[.)]*\s+", ";", t)
     out, seen = [], set()
-    for part in re.split(r"[;,/\n]", t):
-        c = re.sub(r"\s+", " ", part).strip().strip(".").lower()
-        if not c or len(c) > 40:
+    for part in re.split(r"[;,/\n]|\.(?:\s|$)(?<!\bs\.[to]\.\s)", t):
+        c = re.sub(r"\s+", " ", part).strip(" .:!?").lower()
+        c = re.sub(r"(?:\s+(?:s\.[to]\.?|o\.s\.?|e\.o\.?))+$", "", c)              # "ride s.t." -> "ride"
+        if not c or len(c) > 40 or re.search(r"\b\w\.\w|[()]", c):
             continue
         pos = "?"
         if c.startswith("to ") and len(c) > 3:
             c, pos = c[3:], "V"
+        c = re.sub(r"^(?:a|an|the) ", "", c)
         if c not in seen:
             seen.add(c)
             out.append((c, pos))
@@ -376,14 +380,14 @@ class Dictionary:
                 d.add(cols[0], [c.strip() for c in cols[1].split("|") if c.strip()], pos)
         return d
 
-    def add_raw_gkamus(self, pairs):
-        """pairs: iterable (kata_id, definisi_mentah) -> dibersihkan lalu ditambahkan."""
-        n = 0
-        for w, raw in pairs:
-            cl = clean_gkamus_entry(raw)
-            for c, pos in cl:
-                self.add(str(w), [c], pos)
-            n += bool(cl)
+    def add_new(self, path):
+        """Seperti add_tsv, tetapi hanya kata yang belum ada: arti yang sudah disusun kelompok tidak berubah."""
+        extra, n = Dictionary.from_tsv(path), 0
+        for w, ents in extra.entries.items():
+            if w not in self.entries:
+                self.entries[w] = list(ents)
+                n += 1
+        self.n_rows += n
         return n
 
     def __contains__(self, w):
@@ -474,28 +478,7 @@ class IBMModel1:
     NULL = "<null>"
 
     def fit(self, pairs, iterations=10):
-        e_vocab = {e for _, es in pairs for e in es}
-        init = 1.0 / max(1, len(e_vocab))
-        t = defaultdict(lambda: defaultdict(lambda: init))
-        self.history = []
-        for it in range(iterations):
-            count = defaultdict(lambda: defaultdict(float))
-            total = defaultdict(float)
-            loglik = 0.0
-            for fs, es in pairs:
-                fx = [self.NULL] + fs
-                for e in es:
-                    z = sum(t[f][e] for f in fx)
-                    loglik += math.log(z / len(fx))
-                    for f in fx:
-                        c = t[f][e] / z
-                        count[f][e] += c
-                        total[f] += c
-            t = defaultdict(lambda: defaultdict(lambda: init),
-                            {f: defaultdict(lambda: init, {e: c / total[f] for e, c in es.items()})
-                             for f, es in count.items()})
-            self.history.append(loglik)
-        self.t = {f: dict(es) for f, es in t.items()}
+        self.t, self.history = em_ibm1(pairs, self.NULL, iterations)      # GPU bila ada, CPU bila tidak
         return self
 
     def prob(self, e, f):

@@ -10,7 +10,7 @@ source .venv/bin/activate          # Windows: .venv\Scripts\activate   fish: sou
 pip install -r requirements.txt
 ```
 
-Model tidak ikut di git karena ukurannya 119 MB. Salin `model_penerjemah.pkl` dari anggota kelompok ke folder `model/`, lalu:
+Model tidak ikut di git karena ukurannya 122 MB. Salin `model_penerjemah.pkl` dari anggota kelompok ke folder `model/`, lalu:
 
 ```bash
 python skrip/latih_enid.py         # membuat model Inggris → Indonesia, beberapa detik
@@ -18,7 +18,15 @@ streamlit run app_penerjemah.py    # http://localhost:8501
 python inferensi_batch.py data/uji_aplikasi_masukan.txt hasil/hasil_batch.tsv
 ```
 
-Tidak punya berkas modelnya? Jalankan notebook dari awal sampai akhir (sekitar 13 menit). Kedua model dibuat otomatis.
+Tidak punya berkas modelnya? Jalankan notebook dari awal sampai akhir (sekitar 10 menit). Kedua model dibuat otomatis.
+
+### Melatih dengan GPU NVIDIA (opsional)
+
+```bash
+python -m pip install -r requirements-gpu.txt
+```
+
+Bila GPU NVIDIA dan CuPy tersedia, penjajaran kata dilatih di GPU. Bila tidak ada, atau memori GPU habis, pelatihan otomatis memakai CPU dengan hasil yang sama. Setel `MT_PERANGKAT=cpu` untuk memaksa CPU. Pelatihan mengunduh gkamus-id-en, jadi perlu internet. Aplikasi tidak memerlukan GPU.
 
 ## Isi folder
 
