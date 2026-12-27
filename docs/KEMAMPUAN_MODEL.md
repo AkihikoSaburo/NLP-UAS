@@ -288,7 +288,7 @@ Contoh berikut dicoba di luar data uji untuk mencari kelemahan, jadi bukan ukura
 - **Informasi yang tidak ada di kalimat asal.** *He/she*, *a/the*, dan kala lampau yang tidak ditandai harus ditebak.
 - **Kosakata.** 2–3% kalimat Tatoeba masih mengandung kata tak dikenal. Pada berita angkanya 11–12%, dan pada Wikipedia 22%. Sebelum gkamus dipakai, angkanya 6–7%, 25–27%, dan 36%.
 - **Satu kalimat, tanpa konteks.** Model tidak memakai konteks antarkalimat. Arah Inggris → Indonesia ditangani model terpisah yang jauh lebih sederhana dan tidak dibahas di dokumen ini; angkanya ada di `HANDOFF.md`.
-- **Penilaian manusia belum ada.** Lembarnya sudah dibuat ulang dengan model sekarang, tetapi kolom nilainya masih kosong: `penilaian/penilaian_manusia_50.csv` (data uji proposal, Tatoeba) dan `penilaian/penilaian_manusia_nyata_50.csv` (kalimat percakapan dan berita).
+- **Penilaian manusia hanya 50 kalimat pendek.** *Adequacy* 4,49 dan *fluency* 4,39 (skala 1–5, tiga penilai) pada data uji proposal, setelah sebagian nilai direvisi. Rinciannya di `PANDUAN_BAB_IV.md` bagian 3.9.
 
 ## 8. Kesimpulan
 
@@ -296,7 +296,7 @@ Model layak dipakai sebagai demonstrasi penerjemahan statistik berbasis parsing 
 
 Prioritas perbaikan berikutnya:
 
-1. Isi lembar penilaian manusia. Yang diminta proposal adalah `penilaian_manusia_50.csv`.
+1. Cek ulang nilai yang janggal di lembar tambahan `penilaian_manusia_nyata_50.csv`, kalau mau dipakai di laporan.
 2. Perbaiki pola *"nomina + itu + predikat"* di jalur gabungan (*That team great once*), yang lebih baik ditangani jalur parsing.
 3. Lengkapi kata bantu yang hilang atau salah (*Why does he crying?*, *The book I bought yesterday gone*).
 4. Cari penyebab BLEU Wikipedia yang turun 1,5 poin setelah gkamus dipakai.

@@ -1,51 +1,51 @@
 id,indonesia,sistem,adequacy_r1,adequacy_r2,adequacy_r3,fluency_r1,fluency_r2,fluency_r3
-P006,Gelas plastik lebih baik daripada gelas kaca.,The plastic glass is better than the glass glass.,,,,,,
-P007,Dia tidak mengenali suaraku.,He didn't recognize my voice.,,,,,,
-P012,Itu bukan urusan kamu.,That's not your business.,,,,,,
-P013,Kami menanam padi.,We grow rice.,,,,,,
-P016,Tidak ada satupun yang memintaku untuk tinggal.,No one asked me to stay.,,,,,,
-P019,Dia memanjat pohon.,He climbs trees.,,,,,,
-P025,Aku percaya pada takdir.,I believe in destiny.,,,,,,
-P031,"Dalam bahasa Latin, kata kerja biasanya terletak di akhir kalimat.","In Latin, verb usually located in the end of the sentence.",,,,,,
-P032,Tom jahat.,Tom is evil.,,,,,,
-P043,Kamu harus menetapkan janjimu.,You need to establish your promises.,,,,,,
-P045,Tom ingin mencoba hal yang lain.,Tom wanted to try something else.,,,,,,
-P047,Bahasa Inggris tidaklah mudah.,English isn't easy.,,,,,,
-P054,Ibuku suka makan keju cottage.,My mother likes eating cottage cheese.,,,,,,
-P057,Tom tuli.,Tom is deaf.,,,,,,
-P058,Burung-burung di dalam sangkar bernyanyi dengan gembira.,Birds in the diagonal singing with cheerful.,,,,,,
-P066,Aku melihatmu dalam mimpiku.,I saw you in my dream.,,,,,,
-P072,Masalahnya Tom tidak melakukan apa yang dia bilang dia akan lakukan.,The problem Tom didn't do what he says he'll do.,,,,,,
-P077,Dia tinggal di rumah bibinya.,He lives in his aunt house.,,,,,,
-P081,Saya tertarik bekerja dengan Anda.,I'm interested to work with you.,,,,,,
-P083,Ini adalah hotel tempat kami selalu menginap.,This is the hotel where we always stay.,,,,,,
-P089,Aku pahlawan.,I hero.,,,,,,
-P091,Ziri membeli rumah ini sekitar empat belas tahun yang lalu.,Ziri bought this house is about fourteen years ago.,,,,,,
-P092,Aku biasanya tidak memakai lipstik.,I don't usually wear lipstick.,,,,,,
-P100,Dia bilang dia akan ada di sini besok.,He said he would be here tomorrow.,,,,,,
-P103,Aku mendengar seorang anak menangis.,I heard a child crying.,,,,,,
-P107,Selamat Idulfitri.,Happy Idulfitri.,,,,,,
-P111,Menemukan sepasang sepatu yang muat tidaklah sesusah itu.,Find a pair of shoes don't fit that hard.,,,,,,
-P114,Aku selalu suka film horor.,I always like horror films.,,,,,,
-P116,Dia terlihat bahagia.,He looks happy.,,,,,,
-P118,Itu hanya teori.,It's just a theory.,,,,,,
-P119,Terima kasih banyak atas saranmu.,Many thanks for your advice.,,,,,,
-P120,Saya dikeluarkan dari SMA.,I was removed from high school.,,,,,,
-P124,Aku sangat khawatir terhadapnya.,I'm very worried against him.,,,,,,
-P127,Saya tinggal di sini selama tiga tahun.,I lived here for three years.,,,,,,
-P128,Sekarang jam delapan kurang seperempat.,It's quarter to eight.,,,,,,
-P132,Aku tidak kenal kamu.,I didn't know you.,,,,,,
-P139,Aku hanya punya satu permintaan.,I only have one request.,,,,,,
-P147,Tom tidak akan makan siang dengan kita.,Tom won't eat lunch with us.,,,,,,
-P152,Tom ada di loteng.,Tom is in the attic.,,,,,,
-P166,Saya memiliki kemauan untuk belajar dari orang lain.,I have a will to learn from others.,,,,,,
-P169,Peretas itu mendapatkan akses menuju berkas-berkas sensitif di pangkalan data perusahaan tersebut.,Hackers got the access to file sensitive data base in the company.,,,,,,
-P186,Tom memalsukan kematiannya untuk mendapatkan uang asuransi.,Tom fakes his death to get insurance money.,,,,,,
-P187,Aku menemukan ini di lemari Tom.,I found this in Tom's closet.,,,,,,
-P189,Aku sudah lama bekerja di Aljazair.,I old worked in Algeria.,,,,,,
-P192,Kesehatan lebih penting daripada kekayaan.,Health is more important than wealth.,,,,,,
-P194,Dia berumur sembilan puluh tahun.,He is ninety years old.,,,,,,
-P195,Aku suka mengajar bahasa Prancis.,I like to teach French.,,,,,,
-P197,Aku tidak kaya.,I'm not rich.,,,,,,
-P198,Dia meninggal tadi malam.,He died last night.,,,,,,
-P200,Tom tidak makan daging sapi.,Tom doesn't eat beef.,,,,,,
+P006,Gelas plastik lebih baik daripada gelas kaca.,The plastic glass is better than the glass glass.,5,4,5,5,3,5
+P007,Dia tidak mengenali suaraku.,He didn't recognize my voice.,3,5,3,4,5,3
+P012,Itu bukan urusan kamu.,That's not your business.,5,5,5,5,5,5
+P013,Kami menanam padi.,We grow rice.,5,5,5,5,5,5
+P016,Tidak ada satupun yang memintaku untuk tinggal.,No one asked me to stay.,5,5,5,5,5,5
+P019,Dia memanjat pohon.,He climbs trees.,3,5,5,4,5,5
+P025,Aku percaya pada takdir.,I believe in destiny.,5,5,5,5,5,5
+P031,"Dalam bahasa Latin, kata kerja biasanya terletak di akhir kalimat.","In Latin, verb usually located in the end of the sentence.",5,4,5,5,3,5
+P032,Tom jahat.,Tom is evil.,5,5,5,5,5,5
+P043,Kamu harus menetapkan janjimu.,You need to establish your promises.,3,4,4,4,4,3
+P045,Tom ingin mencoba hal yang lain.,Tom wanted to try something else.,5,5,5,5,5,5
+P047,Bahasa Inggris tidaklah mudah.,English isn't easy.,5,5,5,5,5,4
+P054,Ibuku suka makan keju cottage.,My mother likes eating cottage cheese.,4,5,5,4,5,5
+P057,Tom tuli.,Tom is deaf.,5,5,5,5,5,5
+P058,Burung-burung di dalam sangkar bernyanyi dengan gembira.,Birds in the diagonal singing with cheerful.,3,2,3,2,2,2
+P066,Aku melihatmu dalam mimpiku.,I saw you in my dream.,5,5,5,5,5,5
+P072,Masalahnya Tom tidak melakukan apa yang dia bilang dia akan lakukan.,The problem Tom didn't do what he says he'll do.,3,4,4,4,3,3
+P077,Dia tinggal di rumah bibinya.,He lives in his aunt house.,5,5,5,5,4,5
+P081,Saya tertarik bekerja dengan Anda.,I'm interested to work with you.,5,5,5,5,4,5
+P083,Ini adalah hotel tempat kami selalu menginap.,This is the hotel where we always stay.,5,5,5,5,5,5
+P089,Aku pahlawan.,I hero.,3,4,3,1,2,2
+P091,Ziri membeli rumah ini sekitar empat belas tahun yang lalu.,Ziri bought this house is about fourteen years ago.,4,4,4,3,3,3
+P092,Aku biasanya tidak memakai lipstik.,I don't usually wear lipstick.,5,5,4,4,5,4
+P100,Dia bilang dia akan ada di sini besok.,He said he would be here tomorrow.,5,5,5,4,5,4
+P103,Aku mendengar seorang anak menangis.,I heard a child crying.,5,5,5,5,5,5
+P107,Selamat Idulfitri.,Happy Idulfitri.,4,5,5,5,5,5
+P111,Menemukan sepasang sepatu yang muat tidaklah sesusah itu.,Find a pair of shoes don't fit that hard.,3,2,4,4,2,3
+P114,Aku selalu suka film horor.,I always like horror films.,4,5,5,4,5,4
+P116,Dia terlihat bahagia.,He looks happy.,5,5,5,5,5,5
+P118,Itu hanya teori.,It's just a theory.,4,5,5,5,5,5
+P119,Terima kasih banyak atas saranmu.,Many thanks for your advice.,5,5,5,5,5,5
+P120,Saya dikeluarkan dari SMA.,I was removed from high school.,4,4,4,5,4,4
+P124,Aku sangat khawatir terhadapnya.,I'm very worried against him.,5,4,4,5,3,4
+P127,Saya tinggal di sini selama tiga tahun.,I lived here for three years.,5,5,5,4,5,4
+P128,Sekarang jam delapan kurang seperempat.,It's quarter to eight.,4,5,5,5,5,5
+P132,Aku tidak kenal kamu.,I didn't know you.,5,4,5,5,5,5
+P139,Aku hanya punya satu permintaan.,I only have one request.,5,5,5,5,5,5
+P147,Tom tidak akan makan siang dengan kita.,Tom won't eat lunch with us.,4,5,4,5,5,3
+P152,Tom ada di loteng.,Tom is in the attic.,5,5,5,4,5,4
+P166,Saya memiliki kemauan untuk belajar dari orang lain.,I have a will to learn from others.,4,4,5,4,4,4
+P169,Peretas itu mendapatkan akses menuju berkas-berkas sensitif di pangkalan data perusahaan tersebut.,Hackers got the access to file sensitive data base in the company.,4,3,4,3,2,3
+P186,Tom memalsukan kematiannya untuk mendapatkan uang asuransi.,Tom fakes his death to get insurance money.,5,5,5,5,5,5
+P187,Aku menemukan ini di lemari Tom.,I found this in Tom's closet.,4,5,4,5,5,4
+P189,Aku sudah lama bekerja di Aljazair.,I old worked in Algeria.,1,2,2,2,2,2
+P192,Kesehatan lebih penting daripada kekayaan.,Health is more important than wealth.,5,5,5,5,5,4
+P194,Dia berumur sembilan puluh tahun.,He is ninety years old.,5,5,5,5,5,5
+P195,Aku suka mengajar bahasa Prancis.,I like to teach French.,3,5,4,4,5,5
+P197,Aku tidak kaya.,I'm not rich.,3,5,5,5,5,5
+P198,Dia meninggal tadi malam.,He died last night.,3,5,5,5,5,5
+P200,Tom tidak makan daging sapi.,Tom doesn't eat beef.,5,5,5,5,5,5

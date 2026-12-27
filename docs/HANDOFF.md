@@ -6,7 +6,7 @@ Per 27 Desember 2026. Dokumen ini untuk siapa pun yang melanjutkan proyek.
 
 - Aplikasi, model, notebook, dan inferensi batch berjalan. Versi terpasang adalah **putaran 5** (perbaikan kamus dan ejaan tidak baku), ditambah arah Inggris → Indonesia dan web dua arah buatan anggota kelompok.
 - Notebook terakhir dijalankan penuh: 58 sel kode, 0 error. Model yang terpasang adalah hasil notebook itu, sesuai angka di dokumen ini.
-- **Yang menunggu orang:** penilaian manusia belum diisi (bagian 5). Verifikasi data uji sudah selesai: 197 dari 200 acuan dinilai benar.
+- **Yang menunggu orang:** penulisan Bab IV. Penilaian manusia yang wajib sudah selesai (*adequacy* 4,49, *fluency* 4,39); beberapa nilai di lembar tambahan masih perlu dicek ulang (bagian 10). Verifikasi data uji sudah selesai: 197 dari 200 acuan dinilai benar.
 
 | Ukuran utama | Hasil |
 |---|---:|
@@ -118,7 +118,9 @@ Catatan:
 
 **Oleh anggota kelompok:**
 
-1. Isi `penilaian/penilaian_manusia_50.csv`: 50 kalimat acak dari data uji proposal, dinilai tiga anggota (`r1`–`r3`) secara terpisah, skala 1–5. *Adequacy* = makna tersampaikan (bandingkan dengan kalimat Indonesia); *fluency* = kewajaran bahasa Inggris (baca terjemahannya saja). `penilaian_manusia_nyata_50.csv` (30 percakapan, 20 berita) bersifat tambahan, tidak diminta proposal.
+Bab IV laporan ditulis oleh anggota kelompok dengan `docs/PANDUAN_BAB_IV.md`, yang berisi susunan subbab dan semua angkanya. Kalau model atau hasil evaluasi berubah, perbarui juga panduan itu.
+
+1. **Selesai:** `penilaian/penilaian_manusia_50.csv`: 50 kalimat acak dari data uji proposal, dinilai tiga anggota (`r1`–`r3`) secara terpisah, skala 1–5. *Adequacy* = makna tersampaikan (bandingkan dengan kalimat Indonesia); *fluency* = kewajaran bahasa Inggris (baca terjemahannya saja). `penilaian_manusia_nyata_50.csv` (30 percakapan, 20 berita) bersifat tambahan, tidak diminta proposal; lembar ini **sudah terisi** per 28 Desember 2026.
 2. **Selesai diisi:** `data/pembagian_verifikasi.csv`, 200 kalimat uji Tatoeba, 20 per anggota. Hasilnya 197 "ya" dan 3 "tidak" (P014, P043, P105). Koreksinya belum diterapkan ke `uji_proposal_200.tsv`; ini masih perlu diputuskan. Repo ini publik, jadi nama ditulis "Anggota 1" sampai "Anggota 10"; daftar namanya disimpan pemegang repo di `arsip/daftar_anggota.tsv` (tidak masuk git).
 3. Periksa `data/kamus_tambahan.tsv`, termasuk entri putaran 5. Artinya ditulis oleh Claude dan belum diperiksa orang.
 
@@ -179,6 +181,10 @@ ICON, sampel Penn Treebank (NLTK), gkamus-id-en (HuggingFace yudhaht/gkamus-id-e
 
 | Tanggal | Perubahan | Temuan |
 |---|---|---|
+| 28 Des 2026 | Nilai di `penilaian_manusia_50.csv` dicek ulang; rekap di panduan dan `KEMAMPUAN_MODEL.md` diperbarui | *Adequacy* 4,41 → 4,49, *fluency* tetap 4,39. Kappa akhir 0,52–0,66 (*adequacy*) dan 0,67–0,80 (*fluency*). Penilai 1 mengubah 9 dari 11 kalimat yang diminta, ditambah P166 dan P169; Penilai 3 mengubah P192. Revisi ini harus disebut di laporan |
+| 28 Des 2026 | `penilaian/penilaian_manusia_50.csv` (lembar wajib) diisi tiga penilai; rekapnya masuk `PANDUAN_BAB_IV.md` | *Adequacy* 4,41 dan *fluency* 4,39 (sementara). Penilai 2 dan 3 cukup sepakat (kappa 0,66), tetapi *adequacy* Penilai 1 hampir tidak sejalan dengan keduanya (−0,03 dan 0,12). Perlu dicek ulang: P013, P092, P114, P118, P128, P139, P195, P197, P198 (rendah padahal terjemahannya baik) serta P058 dan P189 (tinggi padahal maknanya rusak) |
+| 28 Des 2026 | `penilaian/penilaian_manusia_nyata_50.csv` (lembar tambahan) diisi tiga penilai; lembar wajib masih kosong | *Adequacy* 4,43 dan *fluency* 4,31. Percakapan 4,51 / 4,48, berita 4,30 / 4,07. Kesepakatan rendah: kappa berbobot kuadrat 0,08–0,24 (*adequacy*) dan −0,03–0,21 (*fluency*). Beberapa nilai perlu dicek ulang penilainya, terutama UB274, UB243, UB024, dan UB203 |
+| 27 Des 2026 | `docs/PANDUAN_BAB_IV.md` dibuat untuk penulis Bab IV; model dan data tidak berubah | Uji parser 1.000 kalimat dan metrik 200 kalimat uji dijalankan ulang, skornya sama. Kategori "salah struktur" bernilai 0 karena hanya dihitung bila semua katanya sama; kesalahan struktur yang nyata masuk "beda pilihan kata" (misalnya P090). P043 yang kalimatnya keliru ikut masuk lembar penilaian manusia |
 | 27 Des 2026 | `data/pembagian_verifikasi.csv` diisi; data uji dan model tidak berubah | 197 dari 200 acuan benar (98,5%), 6 di antaranya diberi catatan. Tiga salah: P014 dan P105 pada acuan Inggris, P043 pada kalimat Indonesia (*menetapkan* → *menepati*). BLEU 46,0 (asli), 46,6 (ketiganya dikoreksi), 46,6 (ketiganya dibuang) |
 | 27 Des 2026 | `skrip/evaluasi_parser.py` ditambahkan dan parser diuji pada seluruh 1.000 kalimat ICON (proposal 3.8); model tidak berubah | Label tagger: F1 78,8% (≤ 15 kata), **65,8%** (> 15 kata), 71,4% (semua). Label asli: 82,5%, 69,6%, 75,2%. Semua kalimat mendapat pohon. Hasil 608 kalimat pendek sama persis dengan notebook. Kalimat panjang bisa memakan 28 detik. Notebook masih memakai `UJI_PENUH = False`, jadi angka 1.000 kalimat hanya ada di skrip ini dan dokumen |
 | 27 Des 2026 | `README.md` dan `KEMAMPUAN_MODEL.md` dilengkapi dengan lembar verifikasi serta metrik dan kategori kesalahan data uji proposal | Dari 200 kalimat: 54 sama persis, 142 beda pilihan kata, 4 mengandung kata tak dikenal. Waktu terlama 0,70 detik |
